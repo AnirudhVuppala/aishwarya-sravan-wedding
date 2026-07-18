@@ -64,8 +64,9 @@ body::-webkit-scrollbar,html::-webkit-scrollbar{display:none;width:0}
   animation:seedspin 2.1s cubic-bezier(.6,.05,.3,.95) infinite}
 @keyframes seedspin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(225deg) scale(1.25)}100%{transform:rotate(360deg) scale(1)}}
 #loader .ll{font-family:var(--serif);font-size:15px;letter-spacing:.42em;text-transform:uppercase;color:rgba(245,238,222,.72);padding-left:.42em}
-#lbar{width:172px;height:2px;background:rgba(255,255,255,.10);overflow:hidden}
-#lbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .25s ease}
+#lbar{width:186px;height:11px;display:flex;gap:3px}
+#lbar b{flex:1;background:rgba(255,255,255,.08);transition:all .2s}
+#lbar b.on{background:linear-gradient(135deg,var(--gold-hi),var(--gold));box-shadow:0 0 9px rgba(255,196,107,.8)}
 
 /* ---------- chrome ---------- */
 .chrome{position:fixed;z-index:20;pointer-events:none;opacity:0;transition:opacity 1.2s ease .3s}
@@ -193,8 +194,8 @@ body.ready .chrome{opacity:1}
 
 <div id="loader">
   <div class="seed"></div>
-  <div class="ll">Assembling your universe</div>
-  <div id="lbar"><i></i></div>
+  <div class="ll" id="ltick">Assembling your universe</div>
+  <div id="lbar"></div>
 </div>
 
 <div id="mono" class="chrome">A<span>&nbsp;&#9829;&nbsp;</span>V</div>
@@ -809,7 +810,15 @@ function buildCouple(){
   for(let i=0;i<=8;i++){ const u=i/8; p.add(lerp(gX+1.3,bX-1.0,u),BY+5.6+Math.sin(u*Math.PI)*0.5,0.4,{c:0xf0d9b8,s:0.5,e:0.35,d:0.8+u*0.05}); }
   const heart=[[0,0],[ -1,1],[1,1],[-2,2],[0,2],[2,2],[-1,3],[1,3]];
   heart.forEach(([hx,hy])=>p.add(hx*0.34,BY+8.4+hy*0.34,0.6,{c:0xff5d8f,s:0.36,e:2.0,d:0.94}));
-  makeGroup('couple',p,{center:C[3],section:3,scatterR:34,swirl:3.4,floatAmp:0.035,pop:1.2});
+  makeGroup('couple',p,{center:C[3],section:3,scatterR:34,swirl:3.4,floatAmp:0.035,pop:1.2,
+    rot:(m,dt)=>{m.rotation.y+=dt*0.12;}});
+  // orbiting ring of promises
+  const w=new Parts(), WORDS=['ALWAYS','FOREVER','HUMESHA'];
+  WORDS.forEach((wd,wi)=>{ const a=wi/3*Math.PI*2, ca=Math.cos(a), sa=Math.sin(a);
+    for(const q of sampleText(wd,96,4)){ const px=q.x*3.4;
+      w.add(sa*13+px*ca, 9.5+q.y*3.4, ca*13-px*sa, {c:0xffd189,s:0.24,e:0.85,d:R(0.2,0.9)}); } });
+  makeGroup('loveWords',w,{center:C[3],section:3,scatterR:24,swirl:4,floatAmp:0.04,
+    rot:(m,dt)=>{m.rotation.y-=dt*0.13;}});
   // mandala halo behind them
   const m=new Parts();
   for(let ring=0;ring<5;ring++){
@@ -1037,6 +1046,12 @@ function buildWedding(){
       {c:mixC(0xffe9a8,0xff4d1a,Math.min(1,yy/4.4)), s:R(0.3,0.6)*(1-yy*0.12), e:R(1.1,1.8), d:R(0.5)});
   }
   makeGroup('fire',f,{center:C[7],section:7,flow:[2,2.6,4.8,3.4],floatAmp:0.5,scatterR:20});
+  // seven pheras: rings of light ignite one by one around the fire as you scroll
+  const ph=new Parts();
+  for(let ring=0;ring<7;ring++){ const rr=2.7+ring*0.62, n=Math.round(rr*10);
+    for(let i2=0;i2<n;i2++){ const a2=i2/n*Math.PI*2;
+      ph.add(Math.cos(a2)*rr,3.15,Math.sin(a2)*rr,{c:ring%2?0xffab2e:0xffd34e,s:0.34,e:1.2,d:ring/7+R(0.04)}); } }
+  makeGroup('pheras',ph,{center:C[7],section:7,buildRange:[0.712,0.782],scatterR:9,swirl:6,floatAmp:0.12});
   // falling petals
   const pe=new Parts();
   for(let i=0;i<430;i++){
@@ -1108,6 +1123,9 @@ function buildFinale(){
   const t=new Parts();
   addText(t, CONFIG.dateBig.replaceAll(' ',''), 0, -1.2, 0, 3.1, {c:0xffd189,e:1.0});
   makeGroup('finaleDate',t,{center:C[9],section:9,buildRange:[0.928,0.972],scatterR:20,swirl:3,floatAmp:0.03,noCollapse:true});
+  const dd=new Parts(), days=Math.max(0,Math.ceil((new Date('2026-12-12T00:00:00')-new Date())/864e5));
+  addText(dd, days+' DAYS TO GO', 0, -3.55, 0.5, 1.4, {c:0xffc46b, e:0.7});
+  makeGroup('finaleDays',dd,{center:C[9],section:9,buildRange:[0.94,0.98],scatterR:14,swirl:3,floatAmp:0.03,noCollapse:true});
   // the universe compresses into a beating heart with the genesis cube at its core
   const h=new Parts();
   addText(h,'♥',0,10,0,12,{c:0xff5d7d,e:0.8,dfn:()=>R(0.45,1)});
@@ -1138,11 +1156,13 @@ function buildBursts(){
   burstG=makeGroup('bursts',p,{center:[0,0,0],section:0,buildRange:[-1,-0.9],scatterR:0,swirl:0,floatAmp:0,dynamic:true,noCollapse:true});
   burstG.u.uProgress.value=1;
 }
-function spawnBurst(wx,wy,wz,color,n=4){
+function spawnBurst(wx,wy,wz,color,n=4,vel){
   for(let k=0;k<n;k++){
     const i=bIdx=(bIdx+1)%BN;
     bPos[i*3]=wx+R(-0.4,0.4); bPos[i*3+1]=wy+R(-0.4,0.4); bPos[i*3+2]=wz+R(-0.4,0.4);
-    bVel[i*3]=R(-2.4,2.4); bVel[i*3+1]=R(2,6); bVel[i*3+2]=R(-2.4,2.4);
+    bVel[i*3]=(vel?vel[0]:0)+R(-2.4,2.4);
+    bVel[i*3+1]=vel?vel[1]+R(-1,1):R(2,6);
+    bVel[i*3+2]=(vel?vel[2]:0)+R(-2.4,2.4);
     bLife[i]=R(0.8,1.5);
     _c.set(color);
     const cA=burstG.mesh.geometry.attributes.aColor;
@@ -1173,6 +1193,10 @@ function buildSeedCube(){
   const inner=new THREE.Mesh(new THREE.BoxGeometry(2.3,2.3,2.3),
     new THREE.MeshBasicMaterial({color:0xff9a3d,wireframe:true,transparent:true,opacity:0.7}));
   seedCube.add(inner);
+  seedCube.userData.seam=new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(1.68,1.68,1.68)),
+    new THREE.LineBasicMaterial({color:0xfff1cc,transparent:true,opacity:0}));
+  seedCube.add(seedCube.userData.seam);
 }
 function makeHalo(hex, size){
   const cv=document.createElement('canvas'); cv.width=cv.height=128;
@@ -1204,7 +1228,7 @@ function buildHalos(){
 /* ================================================================
    SCROLL / PROGRESS / ENVELOPES
    ================================================================ */
-let tTarget=0, tSmooth=0, clockT=0;
+let tTarget=0, tSmooth=0, clockT=0, lastK=-1, heartHit=-9;
 function scrollable(){ return document.documentElement.scrollHeight-innerHeight; }
 addEventListener('scroll',()=>{ tTarget=Math.min(1,Math.max(0,scrollY/Math.max(1,scrollable()))); },{passive:true});
 function smoothJumpTo(t){ scrollTo({top:t*scrollable(),behavior:'smooth'}); }
@@ -1243,6 +1267,8 @@ addEventListener('pointerdown',(e)=>{
   if(e.target.closest('button,a')) return;
   clickWorld.copy(mouseWorld); clickTime=clockT;
   spawnBurst(mouseWorld.x,mouseWorld.y,mouseWorld.z,BURST_COLORS[curSection()],26);
+  if(curSection()===4) spawnBurst(mouseWorld.x,mouseWorld.y,mouseWorld.z,0xffd34e,40,[0,8,0]);  // haldi splash
+  if(curSection()===9) heartHit=clockT;
 });
 
 function curSection(){ return Math.min(NS-1,Math.floor(tSmooth*NS)); }
@@ -1284,6 +1310,13 @@ function sndEnsure(){
   const nb=A.createBuffer(1,A.sampleRate*0.5,A.sampleRate);
   const nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
   snd.noise=nb;
+  // looping filtered noise beds: scroll whoosh + per-world ambiences
+  const mkNoise=(type,f)=>{ const s=A.createBufferSource(); s.buffer=nb; s.loop=true;
+    const fl=A.createBiquadFilter(); fl.type=type; fl.frequency.value=f;
+    const g=A.createGain(); g.gain.value=0; s.connect(fl); fl.connect(g); g.connect(snd.master); s.start(); return g; };
+  snd.whoosh=mkNoise('bandpass',600);
+  snd.water=mkNoise('lowpass',360);
+  snd.crowd=mkNoise('highpass',2400);
   snd.nextBeat=A.currentTime+0.1; snd.beatCount=0;
 }
 function sndToggle(){
@@ -1295,10 +1328,23 @@ function sndToggle(){
   document.getElementById('sndBtn').classList.toggle('on',snd.on);
 }
 document.getElementById('sndBtn').addEventListener('click',sndToggle);
+// sound is on by default: arm it on the first user gesture (autoplay-policy compliant)
+const autoSnd=()=>{ if(!snd.on) sndToggle(); removeEventListener('pointerdown',autoSnd); removeEventListener('wheel',autoSnd); removeEventListener('touchstart',autoSnd); };
+addEventListener('pointerdown',autoSnd); addEventListener('wheel',autoSnd,{passive:true}); addEventListener('touchstart',autoSnd,{passive:true});
 const PENT=[440,523.25,587.33,659.25,783.99,880];
-function sndUpdate(sangW){
+function sndUpdate(sangW,dt){
   if(!snd.ctx||!snd.on) return;
   const A=snd.ctx, now=A.currentTime;
+  snd.whoosh.gain.setTargetAtTime(Math.min(0.15,Math.abs(tTarget-tSmooth)*9),now,0.12);   // scroll wind
+  snd.water.gain.setTargetAtTime(envSection(2,tSmooth)*0.12,now,0.5);                     // islands water
+  snd.crowd.gain.setTargetAtTime(sangW*0.045,now,0.5);                                    // sangeet crowd
+  const w7=envSection(7,tSmooth);
+  if(Math.random()<w7*dt*14){                                                             // pheras fire crackle
+    const s=A.createBufferSource(); s.buffer=snd.noise;
+    const hp=A.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=3200;
+    const g=A.createGain(); g.gain.setValueAtTime(R(0.02,0.06),now); g.gain.exponentialRampToValueAtTime(0.001,now+0.04);
+    s.connect(hp); hp.connect(g); g.connect(snd.master); s.start(now); s.stop(now+0.06);
+  }
   if(now>snd.chordAt){
     snd.chordIdx=1-snd.chordIdx;
     snd.chords[snd.chordIdx].forEach((f,i)=>snd.oscs[i].frequency.setTargetAtTime(f,now,2.2));
@@ -1322,6 +1368,9 @@ function sndUpdate(sangW){
         o.frequency.setValueAtTime(150,t0); o.frequency.exponentialRampToValueAtTime(44,t0+0.11);
         g.gain.setValueAtTime(0.6,t0); g.gain.exponentialRampToValueAtTime(0.001,t0+0.3);
         o.connect(g); g.connect(snd.beatG); o.start(t0); o.stop(t0+0.32);
+        if(snd.beatCount%16===0){ const s=A.createBufferSource(); s.buffer=snd.noise; const cg=A.createGain();
+          cg.gain.setValueAtTime(0.2,t0); cg.gain.exponentialRampToValueAtTime(0.001,t0+0.5);
+          s.connect(cg); cg.connect(snd.beatG); s.start(t0); s.stop(t0+0.55); }   // beat-drop crash
       }else{ // offbeat hat
         const s=A.createBufferSource(); s.buffer=snd.noise;
         const hp=A.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=7200;
@@ -1331,6 +1380,15 @@ function sndUpdate(sangW){
       snd.beatCount++; snd.nextBeat+=60/BPM/2;
     }
   }else{ snd.nextBeat=now+0.1; }
+}
+function sndChime(k){   // soft bell when a world finishes assembling
+  if(!snd.ctx||!snd.on) return;
+  const A=snd.ctx, now=A.currentTime;
+  [PENT[k%6],PENT[k%6]*2].forEach((f,i2)=>{ const o=A.createOscillator(), g=A.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0.001,now); g.gain.exponentialRampToValueAtTime(0.05/(i2+1),now+0.03);
+    g.gain.exponentialRampToValueAtTime(0.001,now+1.4);
+    o.connect(g); g.connect(snd.rev); o.start(now); o.stop(now+1.5); });
 }
 function beatEnv(){
   const bt=(snd.ctx&&snd.on)? snd.ctx.currentTime : clockT;
@@ -1403,6 +1461,15 @@ function step(dt){
   }
   mousePrev.copy(mouseWorld);
 
+  /* scene signatures */
+  if(k===1&&Math.random()<dt*0.9) spawnBurst(R(-8,34),R(16,26),R(-34,-10),0xd8ecff,12,[-16,-3,5]);        // shooting stars
+  if(k===3&&Math.random()<dt*2.4) spawnBurst(C[3][0]+R(-0.6,0.6),16.4,C[3][2]+R(-0.6,0.6),0xff7ea8,3,[0,6.5,0]); // rising hearts
+  if(k===5&&mouseActive&&Math.random()<dt*7) spawnBurst(mouseWorld.x,mouseWorld.y,mouseWorld.z,Math.random()<0.75?0x2fbf8f:0xff7ea8,2,[0,6,0]); // henna tendrils
+  const barT=(((snd.ctx&&snd.on)?snd.ctx.currentTime:clockT)*BPM/60/8)%1;                                  // sangeet beat-drop every 8 counts
+  const dropE=sangW*(barT<0.14?Math.pow(1-barT/0.14,2):0);
+  if(dropE>0.01){ camera.position.x+=R(-0.3,0.3)*dropE; camera.position.y+=R(-0.3,0.3)*dropE; }
+  if(k!==lastK){ sndChime(k); lastK=k; }
+
   /* groups */
   for(const g of groups){
     const p=groupProgress(g,t);
@@ -1412,7 +1479,9 @@ function step(dt){
     const U=g.u;
     U.uTime.value=clockT;
     if(g!==burstG) U.uProgress.value=p;
-    U.uBeat.value=beat;
+    if(g.name==='finaleHeart'&&clockT-heartHit>0&&clockT-heartHit<1.6)   // petal-burst: heart breathes apart, re-blooms
+      U.uProgress.value=Math.min(U.uProgress.value,ssm(0.4,1.5,clockT-heartHit));
+    U.uBeat.value=beat*(1+1.6*dropE);
     U.uSuck.value=Math.max(g.suckBase,finaleW);
     if(finaleW>0&&g.suckBase===0){
       U.uSuckPoint.value.set(C[9][0]-g.mesh.position.x, C[9][1]+4-g.mesh.position.y, C[9][2]-g.mesh.position.z);
@@ -1430,7 +1499,10 @@ function step(dt){
   const returnEnv=ssm(0.928,0.965,t);
   if(returnEnv>0){ seedCube.position.set(C[9][0],C[9][1]+4,C[9][2]); }
   else seedCube.position.set(...C[0]);
-  const pulse=1+Math.sin(clockT*2.4)*0.09+beat*0.05;
+  const th2=(clockT*1.25)%1;   // lub-dub heartbeat + light seams cracking open on first scroll
+  const thump=Math.pow(Math.max(0,Math.sin(th2*6.283)),6)+0.6*Math.pow(Math.max(0,Math.sin(th2*6.283-0.9)),6);
+  const pulse=1+thump*0.11+beat*0.04;
+  seedCube.userData.seam.material.opacity=ssm(0.004,0.05,t)*(1-ssm(0.19,0.25,t))*(0.35+0.65*thump);
   const sscl=Math.max(genesisEnv,returnEnv)*pulse;
   seedCube.visible=sscl>0.01;
   seedCube.scale.setScalar(Math.max(0.001,sscl));
@@ -1468,7 +1540,7 @@ function step(dt){
   curEl.style.transform=`translate(${curX-3}px,${curY-3}px)`;
   ringEl.style.transform=`translate(${ringX-15}px,${ringY-15}px) rotate(45deg)`;
 
-  sndUpdate(sangW);
+  sndUpdate(sangW,dt);
 
   /* adaptive quality */
   accum+=dt; frameN++;
@@ -1498,13 +1570,15 @@ addEventListener('resize',()=>{
    ================================================================ */
 const BUILDERS=[buildStars,buildDust,buildGalaxy,buildNames,buildIslands,buildCouple,
   buildHaldi,buildMehendi,buildSangeet,buildWedding,buildReception,buildFinale,buildBursts,buildSeedCube,buildHalos];
-const lbar=document.querySelector('#lbar i');
+const lbar=document.getElementById('lbar');
+for(let i=0;i<14;i++) lbar.appendChild(document.createElement('b'));
 let bi=0;
 function buildStep(){
   // hidden tabs throttle timers hard — build everything in one go there
   const perTick=document.hidden?BUILDERS.length:1;
   for(let n=0;n<perTick&&bi<BUILDERS.length;n++){ BUILDERS[bi](); bi++; }
-  lbar.style.width=((bi/BUILDERS.length)*100)+'%';
+  [...lbar.children].forEach((b,i)=>b.classList.toggle('on',i<bi/BUILDERS.length*14));
+  if(totalVoxels) document.getElementById('ltick').textContent=totalVoxels.toLocaleString('en-IN')+' blocks placed';
   if(bi<BUILDERS.length){
     setTimeout(buildStep,10);
   }else{
