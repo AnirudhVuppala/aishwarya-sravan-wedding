@@ -124,6 +124,11 @@ body.ready #scrollMore{opacity:var(--sm,0) !important}
   font-family:var(--sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;padding:12px 22px 12px 26px;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:all .3s}
 #tourBtn:hover{box-shadow:0 0 24px rgba(255,196,107,.3);color:var(--gold-hi)}
+/* highlighted: solid gold fill + soft pulsing glow so it reads as the primary action */
+#tourBtn{background:linear-gradient(135deg,var(--gold-hi),var(--gold) 60%,#e0953c);color:#1a1006;font-weight:700;border-color:var(--gold-hi);
+  box-shadow:0 0 22px rgba(255,196,107,.55);animation:tourGlow 2.2s ease-in-out infinite}
+#tourBtn:hover{color:#1a1006;transform:translateY(-1px);box-shadow:0 0 34px rgba(255,214,140,.85)}
+@keyframes tourGlow{0%,100%{box-shadow:0 0 14px rgba(255,196,107,.4),0 0 0 0 rgba(255,196,107,.35)}50%{box-shadow:0 0 30px rgba(255,196,107,.8),0 0 0 9px rgba(255,196,107,0)}}
 
 /* ---------- chapter titles ---------- */
 .chapter{position:fixed;z-index:10;pointer-events:none;max-width:min(560px,86vw);opacity:0}
@@ -343,15 +348,17 @@ const dots = SECTIONS.map((s,i)=>{
 });
 
 /* finale card + ICS */
+const icsEsc=t=>String(t).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1');   // RFC 5545 text escaping
 function buildICS(){
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//VoxelVows//EN'];
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');   // DTSTAMP is required by strict calendar apps (iOS)
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//VoxelVows//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
   CONFIG.events.forEach(ev=>{
-    L.push('BEGIN:VEVENT',`UID:${ev.key}@voxelvows`,`DTSTART:${ev.ics[0]}`,`DTEND:${ev.ics[1]}`,
-      `SUMMARY:${ev.name} — ${CONFIG.bride} & ${CONFIG.groom}`,
-      `LOCATION:${ev.venue}`,'END:VEVENT');
+    L.push('BEGIN:VEVENT',`UID:${ev.key}-${ev.ics[0]}@voxelvows`,`DTSTAMP:${stamp}`,`DTSTART:${ev.ics[0]}`,`DTEND:${ev.ics[1]}`,
+      `SUMMARY:${icsEsc(`${ev.name} — ${CONFIG.bride} & ${CONFIG.groom}`)}`,
+      `LOCATION:${icsEsc(ev.venue)}`,'END:VEVENT');
   });
   L.push('END:VCALENDAR');
-  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(L.join('\r\n'));
+  return L.join('\r\n')+'\r\n';
 }
 const finale = document.getElementById('finale');
 document.getElementById('finaleCard').innerHTML = `
@@ -365,10 +372,20 @@ document.getElementById('finaleCard').innerHTML = `
     <div class="srow"><span class="n">${ev.name}</span><span class="w">${ev.date.split(', ')[1]} · ${ev.time}<br>${ev.venue}</span></div>`).join('')}
   </div>
   <div class="btns">
-    <a class="btn ghost" href="${buildICS()}" download="${CONFIG.bride}-${CONFIG.groom}-Wedding.ics">Add to calendar</a>
+    <a class="btn ghost" href="#" id="calBtn">Add to calendar</a>
     <a class="btn ghost" href="#" id="replayBtn">Rebuild&nbsp;&#8635;</a>
   </div>
   <div class="foot" id="finFoot"></div>`;
+/* Add to calendar: data: URLs don't download on phones, so serve a real Blob. iOS Safari opens the .ics
+   itself (Calendar offers "Add All"); desktop and Android browsers download it. */
+document.getElementById('calBtn').addEventListener('click',(e)=>{
+  e.preventDefault();
+  const url=URL.createObjectURL(new Blob([buildICS()],{type:'text/calendar;charset=utf-8'}));
+  if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){ location.href=url; return; }
+  const a=document.createElement('a'); a.href=url; a.download=`${CONFIG.bride}-${CONFIG.groom}-Wedding.ics`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+});
 document.getElementById('replayBtn').addEventListener('click',(e)=>{ e.preventDefault(); tourOff(); smoothJumpTo(0); });
 
 /* ================================================================
