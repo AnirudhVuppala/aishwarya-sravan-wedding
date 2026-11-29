@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070812">
-<meta name="description" content="Aarohi & Vivaan are getting married — scroll through a universe built from 50,000 blocks of love. 12 · 12 · 2026, Amaya Palace, Udaipur.">
-<meta property="og:title" content="Aarohi ♥ Vivaan — A Universe, Assembled">
-<meta property="og:description" content="Scroll through a universe built from 50,000 blocks of love. 12 · 12 · 2026 — Amaya Palace, Udaipur.">
+<meta name="description" content="Aishwarya & Sravan are getting married — scroll through a universe built from 50,000 blocks of love. 13 · 12 · 2026, Hyderabad.">
+<meta property="og:title" content="Aishwarya ♥ Sravan — A Universe, Assembled">
+<meta property="og:description" content="Scroll through a universe built from 50,000 blocks of love. 13 · 12 · 2026 — Hyderabad.">
 <meta property="og:image" content="https://global0809.github.io/voxel-vows/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<title>Aarohi &amp; Vivaan — A Universe, Assembled</title>
+<title>Aishwarya &amp; Sravan — A Universe, Assembled</title>
 <style>
 /* ============================================================
    VOXEL VOWS — a universe assembled one block at a time
@@ -45,7 +45,7 @@ a,button{cursor:none}
 html{scrollbar-width:none}
 body::-webkit-scrollbar,html::-webkit-scrollbar{display:none;width:0}
 
-#spacer{position:relative;width:100%;height:1500vh;pointer-events:none}
+#spacer{position:relative;width:100%;height:1300vh;pointer-events:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
 
 /* film vignette + grade */
@@ -95,6 +95,12 @@ body.ready .chrome{opacity:1}
   text-transform:uppercase;color:var(--gold);white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
 #rail .dot.active i, #rail .dot:hover i{opacity:.95}
 @media (max-width:760px){ #rail{right:12px;gap:10px} #rail .dot i{display:none} }
+/* phones: monogram left, sound button right, invitation line wraps centred on its own row below them */
+@media (max-width:760px){
+  #mono{left:16px;top:22px;font-size:16px}
+  #sndBtn{right:14px;top:16px}
+  #topline{top:68px;width:calc(100vw - 48px);white-space:normal;text-align:center;line-height:1.7;font-size:9px;letter-spacing:.28em;padding-left:.28em}
+}
 
 /* ---------- intro ---------- */
 .stage{position:fixed;inset:0;z-index:10;pointer-events:none}
@@ -110,6 +116,10 @@ body.ready .chrome{opacity:1}
 #hint .chev{width:12px;height:12px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg);
   animation:chev 1.8s ease infinite}
 @keyframes chev{0%,100%{transform:translateY(0) rotate(45deg);opacity:.9}50%{transform:translateY(9px) rotate(45deg);opacity:.3}}
+#scrollMore{left:50%;bottom:2.2vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:22;opacity:0 !important;transition:none}
+body.ready #scrollMore{opacity:var(--sm,0) !important}
+#scrollMore .ht{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:rgba(245,238,222,.65);padding-left:.5em;text-shadow:0 0 12px rgba(0,0,0,.6)}
+#scrollMore .chev{width:12px;height:12px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg);animation:chev 1.8s ease infinite}
 #tourBtn{margin-top:22px;pointer-events:auto;background:transparent;border:1px solid var(--line);color:var(--gold);
   font-family:var(--sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;padding:12px 22px 12px 26px;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:all .3s}
@@ -198,13 +208,14 @@ body.ready .chrome{opacity:1}
   <div id="lbar"></div>
 </div>
 
-<div id="mono" class="chrome">A<span>&nbsp;&#9829;&nbsp;</span>V</div>
-<div id="topline" class="chrome">The Wedding Of Aarohi &amp; Vivaan</div>
+<div id="mono" class="chrome">A<span>&nbsp;&#9829;&nbsp;</span>S</div>
+<div id="topline" class="chrome">The Wedding Invitation Of Aishwarya and Sravan</div>
 <button id="sndBtn" class="chrome" aria-label="toggle sound">
   <svg class="off-i" viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9H4zm14.6 3l2.9-2.9-1.4-1.4-2.9 2.9-2.9-2.9-1.4 1.4 2.9 2.9-2.9 2.9 1.4 1.4 2.9-2.9 2.9 2.9 1.4-1.4-2.9-2.9z"/></svg>
   <svg class="on-i" viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9H4zm12.5 3c0-1.8-1-3.3-2.5-4v8c1.5-.7 2.5-2.2 2.5-4zM14 2.2v2.1c2.9.9 5 3.5 5 6.7s-2.1 5.8-5 6.7v2.1c4-.9 7-4.5 7-8.8s-3-7.9-7-8.8z"/></svg>
 </button>
 <div id="rail" class="chrome"></div>
+<div id="scrollMore" class="chrome"><div class="ht">Scroll for more</div><div class="chev"></div></div>
 
 <div id="ui"></div>
 
@@ -215,8 +226,8 @@ body.ready .chrome{opacity:1}
 <div id="cur"></div><div id="curRing"></div>
 
 <div id="fallback"><div class="card">
-  <h1 style="font-family:var(--serif)">Aarohi &amp; Vivaan</h1>
-  <p style="margin-top:12px;opacity:.8">are getting married &mdash; 12 December 2026, Amaya Palace, Udaipur.<br><br>
+  <h1 style="font-family:var(--serif)">Aishwarya &amp; Sravan</h1>
+  <p style="margin-top:12px;opacity:.8">are getting married &mdash; 13 December 2026, Hyderabad.<br><br>
   This invitation is a real-time 3D universe and needs WebGL.<br>Please open it in a modern browser.</p>
 </div></div>
 
@@ -234,36 +245,42 @@ import { OutputPass }     from 'three/addons/postprocessing/OutputPass.js';
    CONFIG — edit everything about the wedding here
    ================================================================ */
 const CONFIG = {
-  bride:'Aarohi', groom:'Vivaan',
-  families:'With the blessings of the Sharma & Kapoor families',
-  dateBig:'12 · 12 · 2026',
-  venue:'Amaya Palace', city:'Udaipur, Rajasthan',
-  rsvpEmail:'rsvp@aarohiandvivaan.love',
+  bride:'Aishwarya', groom:'Sravan',
+  families:'With the blessings of the Vuppala & DVC families',
+  dateBig:'13 · 12 · 2026',
+  venue:'', city:'Hyderabad, Telangana',
   events:[
-    {key:'haldi',    name:'Haldi',     date:'Thursday, 10 December 2026', time:'10:00 am', venue:'The Marigold Courtyard', ics:['20261210T100000','20261210T130000'],
+    {key:'haldi',    name:'Haldi',     date:'Friday, 11 December 2026',    time:'11:00 am', venue:'Sai Grand Ten Abode, Tarnaka', ics:['20261211T110000','20261211T140000'],
      blurb:'Turmeric, laughter, and ten thousand golden blocks.'},
-    {key:'mehendi',  name:'Mehendi',   date:'Thursday, 10 December 2026', time:'4:00 pm',  venue:'The Jaali Terrace', ics:['20261210T160000','20261210T200000'],
+    {key:'mehendi',  name:'Mehendi',   date:'Friday, 11 December 2026',    time:'5:00 pm',  venue:'Sai Grand Ten Abode, Tarnaka', ics:['20261211T170000','20261211T210000'],
      blurb:'Vines of henna, grown one tile at a time.'},
-    {key:'sangeet',  name:'Sangeet',   date:'Friday, 11 December 2026',   time:'7:00 pm',  venue:'The Neon Durbar', ics:['20261211T190000','20261211T233000'],
-     blurb:'The night the whole universe dances.'},
-    {key:'wedding',  name:'The Pheras',date:'Saturday, 12 December 2026', time:'7:00 pm',  venue:'The Grand Mandap', ics:['20261212T190000','20261212T220000'],
+    {key:'wedding',  name:'Marriage',  date:'Sunday, 13 December 2026',  time:'8:15 am',  venue:'Bliss Convention, Uppal-Bhagayath, Nagole Rd', ics:['20261213T081500','20261213T111500'],
      blurb:'Seven steps around a fire made of light.'},
-    {key:'reception',name:'Reception', date:'Saturday, 12 December 2026', time:'9:00 pm',  venue:'The Skyline Court', ics:['20261212T210000','20261213T000000'],
-     blurb:'A new city, and it is ours.'},
+    {key:'reception',name:'Reception', date:'Wednesday, 16 December 2026', time:'7:30 pm',  venue:'Chilkalurpeta, AP', ics:['20261216T193000','20261216T233000'],
+     blurb:'A glittering night city, and a table set for everyone we love. Come celebrate the newlyweds with us.'},
   ],
 };
 
 /* ---------- section metadata (10 sections, equal scroll spans) ---------- */
 const NS = 10, S = 1/NS;
+/* Sections 3 (The Couple) and 6 (Sangeet) are not part of this invitation. Their worlds are never
+   built, and the scroll range maps around them: scroll fraction x -> internal progress t, with each
+   empty slot crossed quickly (GAPU = its share of one chapter's scroll length). */
+const GAPU=0.3, TOTU=8+2*GAPU;
+const WT=[0,3*S,4*S,6*S,7*S,1];                                   // internal t breakpoints
+const WX=[0,3/TOTU,(3+GAPU)/TOTU,(5+GAPU)/TOTU,(5+2*GAPU)/TOTU,1]; // matching scroll fractions
+function pw(v,A,B){ let i=0; while(i<A.length-2&&v>A[i+1]) i++; return B[i]+(v-A[i])/(A[i+1]-A[i])*(B[i+1]-B[i]); }
+function warp(x){ return pw(x,WX,WT); }
+function unwarp(t){ return pw(t,WT,WX); }
 const SECTIONS = [
   {label:'Begin',      fog:0x070812},
   {label:'The Names',  fog:0x0a0918},
   {label:'A World',    fog:0x081018},
-  {label:'The Couple', fog:0x120b18},
+  {label:'The Couple', fog:0x120b18, hidden:true}, // removed from the invitation
   {label:'Haldi',      fog:0x171006},
   {label:'Mehendi',    fog:0x061410},
-  {label:'Sangeet',    fog:0x10061a},
-  {label:'Pheras',     fog:0x190a06},
+  {label:'Sangeet',    fog:0x10061a, hidden:true}, // removed from the invitation: scroll flies past this slot
+  {label:'Marriage',   fog:0x190a06},
   {label:'Reception',  fog:0x05070f},
   {label:'Invitation', fog:0x070812},
 ];
@@ -278,7 +295,7 @@ function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(
 const intro = el(`<div class="stage" id="intro">
   <div class="pre">You are invited to the wedding of</div>
   <h1>${CONFIG.bride} &amp; ${CONFIG.groom}</h1>
-  <div class="sub">${CONFIG.dateBig} &nbsp;·&nbsp; ${CONFIG.venue}, ${CONFIG.city}</div>
+  <div class="sub">${CONFIG.dateBig} &nbsp;·&nbsp; ${CONFIG.city}</div>
   <div id="hint"><div class="ht">Scroll to build the universe</div><div class="chev"></div></div>
   <button id="tourBtn">&#9656;&nbsp; Cinematic tour</button>
 </div>`);
@@ -288,8 +305,8 @@ const CHAPTERS = [
   null, // s0 uses #intro
   {pos:'bottom', eyebrow:'The Announcement', h:`Two names, written in <em>light</em>`, body:`Every love story begins with a single block.`},
   {pos:'left',   eyebrow:'Chapter One — Genesis', h:`A world <em>assembles</em> itself`, body:`Islands rise. Rivers crystallise. Bridges find their far shore — the way we found each other.`},
-  {pos:'right',  eyebrow:'Chapter Two — The Couple', h:`Ten thousand blocks.<br>One <em>heart</em>.`, body:`Watch us take shape — voxel by voxel, the way love actually happens: slowly, then all at once.`},
-  null,null,null,null,null, // s4–s8 use event cards
+  null, // s3 (The Couple) removed — skipped slot
+  null,null,null,null,null, // s4–s8 use event cards (s6 = skipped slot)
   null, // s9 finale
 ];
 const chapterEls = CHAPTERS.map((c)=>{
@@ -299,8 +316,8 @@ const chapterEls = CHAPTERS.map((c)=>{
   ui.appendChild(n); return n;
 });
 
-const EVENT_SECTION = {4:0, 5:1, 6:2, 7:3, 8:4}; // section idx -> CONFIG.events idx
-const CHAPTER_NAMES = ['','','','','Chapter Three','Chapter Four','Chapter Five','Chapter Six','Chapter Seven'];
+const EVENT_SECTION = {4:0, 5:1, 7:2, 8:3}; // section idx -> CONFIG.events idx
+const CHAPTER_NAMES = ['','','','','Chapter Two','Chapter Three','','Chapter Four','Chapter Five'];
 const eventEls = {};
 Object.entries(EVENT_SECTION).forEach(([sec,evi],i)=>{
   const ev = CONFIG.events[evi];
@@ -311,7 +328,7 @@ Object.entries(EVENT_SECTION).forEach(([sec,evi],i)=>{
     <div class="blurb">${ev.blurb}</div>
     <div class="row"><b>When</b><span>${ev.date}</span></div>
     <div class="row"><b>Time</b><span>${ev.time}</span></div>
-    <div class="row"><b>Where</b><span>${ev.venue} · ${CONFIG.venue}</span></div>
+    <div class="row"><b>Where</b><span>${ev.venue}</span></div>
   </div>`);
   ui.appendChild(n); eventEls[sec]=n;
 });
@@ -320,7 +337,8 @@ Object.entries(EVENT_SECTION).forEach(([sec,evi],i)=>{
 const rail = document.getElementById('rail');
 const dots = SECTIONS.map((s,i)=>{
   const d = el(`<button class="dot" aria-label="${s.label}"><i>${s.label}</i></button>`);
-  d.addEventListener('click',()=>{ tourOff(); smoothJumpTo((i*S)+0.045); });
+  if(s.hidden){ d.style.display='none'; return d; }
+  d.addEventListener('click',()=>{ tourOff(); smoothJumpTo(unwarp((i*S)+0.045)); });
   rail.appendChild(d); return d;
 });
 
@@ -330,24 +348,23 @@ function buildICS(){
   CONFIG.events.forEach(ev=>{
     L.push('BEGIN:VEVENT',`UID:${ev.key}@voxelvows`,`DTSTART:${ev.ics[0]}`,`DTEND:${ev.ics[1]}`,
       `SUMMARY:${ev.name} — ${CONFIG.bride} & ${CONFIG.groom}`,
-      `LOCATION:${ev.venue}, ${CONFIG.venue}, ${CONFIG.city}`,'END:VEVENT');
+      `LOCATION:${ev.venue}`,'END:VEVENT');
   });
   L.push('END:VCALENDAR');
   return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(L.join('\r\n'));
 }
 const finale = document.getElementById('finale');
 document.getElementById('finaleCard').innerHTML = `
-  <div class="fm">A &#9829; V</div>
+  <div class="fm">A &#9829; S</div>
   <h2>${CONFIG.bride} &amp; ${CONFIG.groom}</h2>
   <div class="fam">${CONFIG.families}</div>
   <div class="inv">request the honour of your presence</div>
   <div class="date">${CONFIG.dateBig}</div>
-  <div class="venue">${CONFIG.venue} · ${CONFIG.city}</div>
+  <div class="venue">${CONFIG.city}</div>
   <div class="sched">${CONFIG.events.map(ev=>`
     <div class="srow"><span class="n">${ev.name}</span><span class="w">${ev.date.split(', ')[1]} · ${ev.time}<br>${ev.venue}</span></div>`).join('')}
   </div>
   <div class="btns">
-    <a class="btn" href="mailto:${CONFIG.rsvpEmail}?subject=RSVP%20—%20${CONFIG.bride}%20%26%20${CONFIG.groom}">RSVP</a>
     <a class="btn ghost" href="${buildICS()}" download="${CONFIG.bride}-${CONFIG.groom}-Wedding.ics">Add to calendar</a>
     <a class="btn ghost" href="#" id="replayBtn">Rebuild&nbsp;&#8635;</a>
   </div>
@@ -1123,7 +1140,7 @@ function buildFinale(){
   const t=new Parts();
   addText(t, CONFIG.dateBig.replaceAll(' ',''), 0, -1.2, 0, 3.1, {c:0xffd189,e:1.0});
   makeGroup('finaleDate',t,{center:C[9],section:9,buildRange:[0.928,0.972],scatterR:20,swirl:3,floatAmp:0.03,noCollapse:true});
-  const dd=new Parts(), days=Math.max(0,Math.ceil((new Date('2026-12-12T00:00:00')-new Date())/864e5));
+  const dd=new Parts(), days=Math.max(0,Math.ceil((new Date('2026-12-13T00:00:00')-new Date())/864e5));
   addText(dd, days+' DAYS TO GO', 0, -3.55, 0.5, 1.4, {c:0xffc46b, e:0.7});
   makeGroup('finaleDays',dd,{center:C[9],section:9,buildRange:[0.94,0.98],scatterR:14,swirl:3,floatAmp:0.03,noCollapse:true});
   // the universe compresses into a beating heart with the genesis cube at its core
@@ -1229,8 +1246,9 @@ function buildHalos(){
    SCROLL / PROGRESS / ENVELOPES
    ================================================================ */
 let tTarget=0, tSmooth=0, clockT=0, lastK=-1, heartHit=-9;
+function scrollToT(){ return warp(Math.min(1,Math.max(0,scrollY/Math.max(1,scrollable())))); }
 function scrollable(){ return document.documentElement.scrollHeight-innerHeight; }
-addEventListener('scroll',()=>{ tTarget=Math.min(1,Math.max(0,scrollY/Math.max(1,scrollable()))); },{passive:true});
+addEventListener('scroll',()=>{ tTarget=scrollToT(); },{passive:true});
 function smoothJumpTo(t){ scrollTo({top:t*scrollable(),behavior:'smooth'}); }
 
 function envSection(k,t){
@@ -1292,7 +1310,7 @@ function sndEnsure(){
   snd.rev.connect(snd.revG); snd.revG.connect(snd.master);
   // pad
   snd.lp=A.createBiquadFilter(); snd.lp.type='lowpass'; snd.lp.frequency.value=640; snd.lp.Q.value=0.4;
-  snd.padG=A.createGain(); snd.padG.gain.value=0.9;
+  snd.padG=A.createGain(); snd.padG.gain.value=0;   // synthesized drone pad muted (too gloomy) — replaced by the bgm track below
   snd.lp.connect(snd.padG); snd.padG.connect(snd.master); snd.padG.connect(snd.rev);
   const lfo=A.createOscillator(), lfoG=A.createGain();
   lfo.frequency.value=0.07; lfoG.gain.value=210; lfo.connect(lfoG); lfoG.connect(snd.lp.frequency); lfo.start();
@@ -1304,7 +1322,7 @@ function sndEnsure(){
     return o;
   });
   snd.chordAt=A.currentTime+11; snd.chordIdx=0;
-  snd.pluckAt=A.currentTime+2;
+  snd.pluckAt=Infinity;   // random synth plucks off as well
   // beat bus
   snd.beatG=A.createGain(); snd.beatG.gain.value=0; snd.beatG.connect(snd.master);
   const nb=A.createBuffer(1,A.sampleRate*0.5,A.sampleRate);
@@ -1318,12 +1336,18 @@ function sndEnsure(){
   snd.water=mkNoise('lowpass',360);
   snd.crowd=mkNoise('highpass',2400);
   snd.nextBeat=A.currentTime+0.1; snd.beatCount=0;
+  // background music track (looped), routed through the master gain so mute/fade still work
+  snd.bgm=new Audio('audio/bgm.mp3'); snd.bgm.loop=true; snd.bgm.preload='auto';
+  snd.bgmG=A.createGain(); snd.bgmG.gain.value=1;
+  A.createMediaElementSource(snd.bgm).connect(snd.bgmG); snd.bgmG.connect(snd.master);
 }
 function sndToggle(){
   sndEnsure();
   const A=snd.ctx;
   if(A.state==='suspended') A.resume();
   snd.on=!snd.on;
+  if(snd.on){ snd.bgm.play().catch(()=>{}); }
+  else setTimeout(()=>{ if(!snd.on) snd.bgm.pause(); },900);
   snd.master.gain.setTargetAtTime(snd.on?0.5:0, A.currentTime, 0.6);
   document.getElementById('sndBtn').classList.toggle('on',snd.on);
 }
@@ -1401,7 +1425,8 @@ function beatEnv(){
    ================================================================ */
 let touring=false;
 const tourBtn=document.getElementById('tourBtn');
-tourBtn.addEventListener('click',()=>{ touring=!touring; tourBtn.innerHTML=touring?'&#9632;&nbsp; Stop tour':'&#9656;&nbsp; Cinematic tour'; });
+let tourY=0; const TOUR_SECS=85;
+tourBtn.addEventListener('click',()=>{ touring=!touring; tourY=scrollY; tourBtn.innerHTML=touring?'&#9632;&nbsp; Stop tour':'&#9656;&nbsp; Cinematic tour'; });
 function tourOff(){ if(touring){ touring=false; tourBtn.innerHTML='&#9656;&nbsp; Cinematic tour'; } }
 addEventListener('wheel',tourOff,{passive:true});
 addEventListener('touchstart',tourOff,{passive:true});
@@ -1423,13 +1448,14 @@ function tick(){
 function step(dt){
   clockT+=dt;
 
-  if(touring){ scrollTo(0, scrollY + dt*scrollable()/165); if(tSmooth>0.997) tourOff(); }
+  /* tour: TOUR_SECS end to end, and ~6x faster through the opening until the names have appeared */
+  if(touring){ tourY=Math.min(scrollable(), tourY + dt*scrollable()/TOUR_SECS*(1+5*(1-ssm(0.09,0.15,tSmooth)))); scrollTo(0, tourY); if(tSmooth>0.997) tourOff(); }
 
   tSmooth+=(tTarget-tSmooth)*Math.min(1,dt*4.2);
   const t=tSmooth;
   const k=curSection();
   const beat=beatEnv();
-  const sangW=envSection(6,t);
+  const sangW=0; // no sangeet in this invitation
   const finaleW=ssm(0.900,0.945,t);
 
   /* fog color per section */
@@ -1463,7 +1489,6 @@ function step(dt){
 
   /* scene signatures */
   if(k===1&&Math.random()<dt*0.9) spawnBurst(R(-8,34),R(16,26),R(-34,-10),0xd8ecff,12,[-16,-3,5]);        // shooting stars
-  if(k===3&&Math.random()<dt*2.4) spawnBurst(C[3][0]+R(-0.6,0.6),16.4,C[3][2]+R(-0.6,0.6),0xff7ea8,3,[0,6.5,0]); // rising hearts
   if(k===5&&mouseActive&&Math.random()<dt*7) spawnBurst(mouseWorld.x,mouseWorld.y,mouseWorld.z,Math.random()<0.75?0x2fbf8f:0xff7ea8,2,[0,6,0]); // henna tendrils
   const barT=(((snd.ctx&&snd.on)?snd.ctx.currentTime:clockT)*BPM/60/8)%1;                                  // sangeet beat-drop every 8 counts
   const dropE=sangW*(barT<0.14?Math.pow(1-barT/0.14,2):0);
@@ -1531,6 +1556,7 @@ function step(dt){
     elm.style.visibility=op>0.01?'visible':'hidden';
     elm.style.marginTop=((1-op)*30)+'px';
   });
+  document.getElementById('scrollMore').style.setProperty('--sm', (ssm(0.02,0.06,t)*(1-finaleW)).toFixed(3));  // 'scroll for more' cue: gone once the finale arrives
   const finOp=ssm(0.955,0.985,t);
   finale.style.opacity=finOp;
   finale.style.pointerEvents=finOp>0.5?'auto':'none';
@@ -1568,8 +1594,8 @@ addEventListener('resize',()=>{
 /* ================================================================
    BOOT — build worlds in chunks behind the loader
    ================================================================ */
-const BUILDERS=[buildStars,buildDust,buildGalaxy,buildNames,buildIslands,buildCouple,
-  buildHaldi,buildMehendi,buildSangeet,buildWedding,buildReception,buildFinale,buildBursts,buildSeedCube,buildHalos];
+const BUILDERS=[buildStars,buildDust,buildGalaxy,buildNames,buildIslands,
+  buildHaldi,buildMehendi,buildWedding,buildReception,buildFinale,buildBursts,buildSeedCube,buildHalos];
 const lbar=document.getElementById('lbar');
 for(let i=0;i<14;i++) lbar.appendChild(document.createElement('b'));
 let bi=0;
@@ -1585,7 +1611,7 @@ function buildStep(){
     document.getElementById('finFoot').textContent=`This universe was assembled from ${totalVoxels.toLocaleString('en-IN')} blocks of love — and it would be incomplete without you.`;
     document.getElementById('loader').classList.add('done');
     document.body.classList.add('ready');
-    tTarget=Math.min(1,Math.max(0,scrollY/Math.max(1,scrollable())));
+    tTarget=scrollToT();
     tSmooth=tTarget;
     clock.getDelta();
     tick();
@@ -1595,7 +1621,7 @@ buildStep();
 
 /* debug hook for deterministic states */
 window.__vv={
-  jump(t){ tourOff(); scrollTo(0,t*scrollable()); tTarget=t; tSmooth=t; lookSm.copy(camCurve.getPoint(Math.min(1,t+0.012))); },
+  jump(t){ tourOff(); scrollTo(0,unwarp(t)*scrollable()); tTarget=t; tSmooth=t; lookSm.copy(camCurve.getPoint(Math.min(1,t+0.012))); },
   get t(){return tSmooth;},
   voxels:()=>totalVoxels,
   dbg(){ return groups.filter(g=>g.mesh.visible).map(g=>g.name+':'+g.u.uProgress.value.toFixed(2)).join(',')+' | cam '+camera.position.toArray().map(v=>Math.round(v))+' | look '+lookSm.toArray().map(v=>Math.round(v)); },
